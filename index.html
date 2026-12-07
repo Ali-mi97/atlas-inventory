@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>شناسایی کالا | ATLAS ALLOY</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px 16px;
+      display: flex; justify-content: center; align-items: flex-start;
+      background: #f3f4f6; color: #171717;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    main {
+      width: 100%; max-width: 460px; margin-top: 20px;
+      padding: 22px; background: #fff; border: 1px solid #e5e7eb;
+      border-radius: 18px; box-shadow: 0 8px 28px rgba(0,0,0,.06);
+    }
+    .brand { text-align: center; }
+    .brand img { display: block; width: min(100%, 290px); height: auto; margin: 0 auto 8px; }
+    .subtitle { margin: 0; color: #666; font-size: 13px; }
+    .rule { height: 1px; background: #e5e7eb; margin: 22px 0; }
+    h1 { margin: 0 0 16px; font-size: 19px; }
+    .field { padding: 14px 15px; background: #f7f7f7; border-radius: 10px; margin-top: 10px; }
+    .label { display: block; color: #666; font-size: 12px; margin-bottom: 7px; }
+    .value { display: block; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+    .error { display: none; padding: 14px; border-radius: 10px; background: #fff1f2; color: #9f1239; line-height: 1.8; }
+    footer { margin-top: 20px; text-align: center; color: #999; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img src="logo.webp" alt="لوگوی ATLAS ALLOY">
+      <p class="subtitle">سیستم شناسایی کالا</p>
+    </header>
+    <div class="rule"></div>
+    <section id="details">
+      <h1>مشخصات کالا</h1>
+      <div class="field"><span class="label">کد کالا</span><strong class="value" id="code">—</strong></div>
+      <div class="field"><span class="label">شرح کالا</span><strong class="value" id="name">—</strong></div>
+      <div class="field"><span class="label">واحد</span><strong class="value" id="unit">—</strong></div>
+    </section>
+    <p class="error" id="error">اطلاعات کالا در این QR کامل نیست. لطفاً برچسب را بررسی کنید یا با انبار تماس بگیرید.</p>
+    <footer>ATLAS ALLOY</footer>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const fields = { code: 'code', name: 'name', unit: 'unit' };
+    let complete = true;
+    for (const [key, id] of Object.entries(fields)) {
+      const value = (params.get(key) || '').trim();
+      document.getElementById(id).textContent = value || '—';
+      if (!value) complete = false;
+    }
+    if (!complete) {
+      document.getElementById('details').style.display = 'none';
+      document.getElementById('error').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
